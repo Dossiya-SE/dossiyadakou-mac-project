@@ -1,5 +1,11 @@
 # Financial Engineering Models — Econometrics, Time Series and Model Risk
 
+## Scientific abstract
+
+**Scope and maturity:** Econometrics and statistical inference · academic coursework.
+
+Investigates omitted-variable bias, influential observations, model selection, unit roots, and structural breaks using analytical reasoning and computational diagnostics. The focus is identification, estimator sensitivity, and model risk; synthetic demonstrations do not establish market validity, trading profitability, or causal effects.
+
 <p align="center"><img src="assets/math-art/econometric-risk-atlas.svg" width="100%" alt="Econometric model risk atlas" /></p>
 
 The repository is organized around five quantitative failure modes: **identification error, influential observations, over/under-specification, nonstationarity and structural instability**.
