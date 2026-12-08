@@ -10,7 +10,7 @@
 
 This project studies **omitted variable bias** as a structural identification problem in linear regression. The objective is to show that model misspecification does not merely reduce explanatory power; it changes the statistical object estimated by ordinary least squares.
 
-The notebook simulates a known data-generating process in which an omitted variable is both structurally relevant and correlated with the included regressor. The correctly specified model includes both explanatory variables, while the misspecified model excludes one of them. The simulation shows that the omitted-variable model does not converge to the true coefficient as the sample size increases. Instead, it converges toward a biased probability limit.
+The notebook simulates a known data-generating process in which an omitted variable is both structurally relevant and correlated with the included regressor. The correctly specified model includes both explanatory variables, while the misspecified model excludes one of them. The two simulated sample sizes illustrate the distinction between the structural coefficient and the omitted-model population projection.
 
 The central result is:
 
@@ -73,7 +73,7 @@ The correlation parameter is:
 \rho = 0.6.
 ```
 
-The random variables are generated as:
+The simulation uses independent standard-normal draws for $X_i$, $u_i$ and $e_i$, with independent observations:
 
 ```math
 X_i \sim N(0,1), \qquad u_i \sim N(0,1), \qquad e_i \sim N(0,1).
@@ -123,7 +123,7 @@ then:
 \mathrm{Cov}(X_i,v_i) \neq 0.
 ```
 
-The omitted-variable model therefore violates the exogeneity condition required for unbiased and consistent OLS estimation.
+The omitted-variable regression does not identify the structural coefficient $b$. Its OLS slope can still consistently estimate the population linear-projection coefficient.
 
 ---
 
@@ -133,7 +133,7 @@ The full-model coefficient on $X_i$ estimates the partial effect of $X_i$ on $Y_
 
 The omitted-variable coefficient estimates a different object. It captures the direct effect of $X_i$ plus the component of $Z_i$ that is statistically associated with $X_i$.
 
-The omitted-variable probability limit is:
+With an intercept, finite second moments, positive regressor variance, a law of large numbers and $\operatorname{Cov}(X_i,e_i)=0$, the omitted-variable probability limit is:
 
 ```math
 \mathrm{plim}\,\hat{\beta}_{omit}
@@ -179,7 +179,7 @@ The omitted-variable model is expected to converge toward $1.6$, not toward the 
 
 ## 5. Matrix Representation
 
-Let the true model be written as:
+Let $X$ include the intercept, $b$ be the corresponding coefficient vector, and assume full column rank for the finite-sample inverse. Write the true model as:
 
 ```math
 y = Xb + Zc + e.
@@ -217,7 +217,7 @@ b
 (X^T X)^{-1}X^T e.
 ```
 
-Taking probability limits:
+Assume the normalized cross-products converge, $Q_{XX}$ is nonsingular and $X^Te/n$ converges in probability to zero. Then:
 
 ```math
 \mathrm{plim}\,\hat{\beta}
@@ -249,12 +249,7 @@ The omitted-variable bias disappears only if:
 Q_{XZ}c = 0.
 ```
 
-This requires either:
-
-1. The omitted variable has no structural effect: $c = 0$
-2. The omitted variable is uncorrelated with the included regressor: $Q_{XZ} = 0$
-
-Neither condition holds in this simulation.
+Either $c=0$ or $Q_{XZ}=0$ is sufficient. With several omitted variables, cancellation can also give $Q_{XZ}c=0$. In this scalar simulation neither sufficient condition holds.
 
 ---
 
@@ -536,7 +531,7 @@ At the larger sample size, the correlation moves closer to the theoretical desig
 \rho = 0.6.
 ```
 
-These results confirm the theoretical prediction. The correctly specified model converges toward the true coefficient $1.0$, while the omitted-variable model converges toward the biased coefficient $1.6$.
+The two archived sample sizes illustrate the theoretical limits $1.0$ and $1.6$. They do not by themselves establish convergence or quantify repeated-sampling uncertainty.
 
 ---
 
